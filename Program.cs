@@ -1,8 +1,8 @@
-﻿using AdventOfCode.Year2021;
+﻿using AdventOfCode.Year2026;
 using AdventOfCode.Utils;
 
 #if DEBUG
-Aufgabe18b aufgabe = new();
+Aufgabe01b aufgabe = new();
 Console.WriteLine(aufgabe.Calc());
 #else
 new CompleteCalc().Calc();
