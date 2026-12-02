@@ -61,6 +61,14 @@ internal class DictionaryCounter<TKey> : IEnumerable<KeyValuePair<TKey, int>>
         return pointer;
     }
 
+    public void AddRange(IEnumerable<TKey> items)
+    {
+        foreach (var item in items)
+        {
+            Add(item);
+        }
+    }
+
     public void AddRange(IEnumerable<KeyValuePair<TKey, int>> items)
     {
         foreach (var item in items)
@@ -90,6 +98,11 @@ internal class DictionaryCounter<TKey> : IEnumerable<KeyValuePair<TKey, int>>
         pointer -= value;
     }
 
+    public bool Remove(TKey item)
+    {
+        return _items.Remove(item);
+    }
+
     public int GetValueOrDefault(TKey item, int defaultValue = 0)
     {
         if (_items.TryGetValue(item, out var value))
@@ -98,6 +111,11 @@ internal class DictionaryCounter<TKey> : IEnumerable<KeyValuePair<TKey, int>>
         }
 
         return defaultValue;
+    }
+
+    public bool ContainsKeys(TKey item)
+    {
+        return _items.ContainsKey(item);
     }
 
     public DictionaryCounter<TKey> Clone()
