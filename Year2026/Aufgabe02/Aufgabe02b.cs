@@ -31,7 +31,7 @@ internal class Aufgabe02b : IAufgabe
             }
 
             MoveToNextWaypoint();
-        } while (_counter.GetTotalCount() > 0);
+        } while (_counter.Count > 0);
 
         return _length.ToString();
     }
@@ -46,7 +46,7 @@ internal class Aufgabe02b : IAufgabe
         {
             var waypoint = waypoints[i % waypoints.Length];
 
-            if (_counter.ContainsKeys(waypoint))
+            if (_counter.ContainsKey(waypoint))
             {
                 _length += i - index;
                 _currentChar = waypoint;

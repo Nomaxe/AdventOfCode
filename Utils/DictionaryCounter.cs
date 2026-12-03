@@ -96,6 +96,11 @@ internal class DictionaryCounter<TKey> : IEnumerable<KeyValuePair<TKey, int>>
         }
 
         pointer -= value;
+
+        if (pointer <= 0)
+        {
+            Remove(item);
+        }
     }
 
     public bool Remove(TKey item)
@@ -113,7 +118,7 @@ internal class DictionaryCounter<TKey> : IEnumerable<KeyValuePair<TKey, int>>
         return defaultValue;
     }
 
-    public bool ContainsKeys(TKey item)
+    public bool ContainsKey(TKey item)
     {
         return _items.ContainsKey(item);
     }
