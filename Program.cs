@@ -2,7 +2,7 @@
 using AdventOfCode.Utils;
 
 #if DEBUG
-Aufgabe06b aufgabe = new();
+Aufgabe07b aufgabe = new();
 Console.WriteLine(aufgabe.Calc());
 #else
 new CompleteCalc().Calc();

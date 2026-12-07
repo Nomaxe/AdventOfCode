@@ -65,7 +65,12 @@ internal readonly struct Point : IComparable<Point>
 
     public readonly Point Move(int horizontal, int vertical)
     {
-        return new Point(X + horizontal, Y + vertical);
+        return new(X + horizontal, Y + vertical);
+    }
+
+    public readonly Point Move(Point point)
+    {
+        return new(X + point.X, Y + point.Y);
     }
 
     public readonly Point Move(Direction direction)
@@ -118,6 +123,11 @@ internal readonly struct Point : IComparable<Point>
     public readonly Point Rotate180()
     {
         return new(-X, -Y);
+    }
+
+    public readonly Point Between(Point other)
+    {
+        return new((X + other.X) / 2, (Y + other.Y) / 2);
     }
 
     public readonly override int GetHashCode()
