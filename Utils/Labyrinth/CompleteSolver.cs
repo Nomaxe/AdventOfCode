@@ -1,18 +1,16 @@
-﻿using System.Runtime.InteropServices;
-
-namespace AdventOfCode.Utils.Labyrinth;
+﻿namespace AdventOfCode.Utils.Labyrinth;
 
 internal class CompleteSolver
 {
     private readonly Grid _grid;
-    private readonly Grid<int> _length;
+    private readonly GridInt _length;
     private readonly HashSet<char> _wall;
     private readonly HashSet<Point> _nextPoints = [];
 
     public CompleteSolver(Grid<char> grid)
     {
         _grid = grid;
-        _length = new Grid<int>(grid.SizeX, grid.SizeY);
+        _length = new GridInt(grid.SizeX, grid.SizeY, -1);
         _wall = ['#'];
     }
 
@@ -86,7 +84,7 @@ internal class CompleteSolver
         {
             for (int x = 0; x < _length.SizeX; x++)
             {
-                if (_length.GetValue(x, y) > 0)
+                if (_length.GetValue(x, y) >= 0)
                 {
                     yield return new(x, y);
                 }
@@ -98,7 +96,7 @@ internal class CompleteSolver
     {
         var value = _length.GetValue(point);
 
-        if (value == 0 || length < value)
+        if (value == -1 || length < value)
         {
             _length.SetValue(point, length);
             return true;

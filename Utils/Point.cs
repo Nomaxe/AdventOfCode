@@ -90,22 +90,22 @@ internal readonly struct Point : IComparable<Point>
         };
     }
 
-    public readonly Point MoveRight(int amount)
+    public readonly Point MoveRight(int amount = 1)
     {
         return new(X + amount, Y);
     }
 
-    public readonly Point MoveDown(int amount)
+    public readonly Point MoveDown(int amount = 1)
     {
         return new(X, Y + amount);
     }
 
-    public readonly Point MoveLeft(int amount)
+    public readonly Point MoveLeft(int amount = 1)
     {
         return new(X - amount, Y);
     }
 
-    public readonly Point MoveUp(int amount)
+    public readonly Point MoveUp(int amount = 1)
     {
         return new(X, Y - amount);
     }
